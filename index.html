@@ -2,12 +2,44 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Living ASCII Portrait</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Happy Birthday — Living ASCII Portrait</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <canvas id="wallpaper" aria-label="Living ASCII Portrait Wallpaper"></canvas>
+  <canvas id="wallpaper" aria-label="Living ASCII Birthday Portrait"></canvas>
+
+  <!-- Act 1: Soft greeting beneath/around the pulsing ASCII heart -->
+  <div id="intro-wish" class="overlay-center" aria-hidden="true">
+    <p class="intro-kicker">a little digital wish for you</p>
+    <h1 class="intro-title">Happy Birthday</h1>
+  </div>
+
+  <!-- Act 3: Name & birthday wish settling cleanly above the portrait -->
+  <header id="settled-wish" class="overlay-wish" aria-live="polite">
+    <div class="wish-badge">
+      <span class="wish-heart" aria-hidden="true">&#9829;</span>
+      <span id="wish-kicker">HAPPY BIRTHDAY</span>
+      <span class="wish-heart" aria-hidden="true">&#9829;</span>
+    </div>
+    <h1 id="wish-name" class="wish-name"></h1>
+    <p id="wish-subtitle" class="wish-subtitle"></p>
+    <p id="wish-love" class="wish-love">LOVE YOU AMMU</p>
+  </header>
+
+  <!-- Minimal bottom safe-area controls (appear gently after Act 3 settles) -->
+  <nav id="controls" class="controls" aria-label="Birthday card controls">
+    <button id="btn-replay" type="button" class="pill-btn" title="Replay animation">
+      <span aria-hidden="true">&#8635;</span> Replay
+    </button>
+    <button id="btn-burst" type="button" class="pill-btn" title="Send birthday sparkles">
+      <span aria-hidden="true">&#9829;</span> Wish
+    </button>
+    <button id="btn-music" type="button" class="pill-btn" aria-pressed="false" title="Toggle birthday melody">
+      <span aria-hidden="true">&#9834;</span> Music
+    </button>
+  </nav>
+
   <script src="portrait-data.js"></script>
   <script src="wallpaper.js"></script>
 </body>

@@ -6,9 +6,12 @@
 
 html, body {
   width: 100%;
-  height: 100%;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background-color: #000000;
+  color: #f4f6fa;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
@@ -19,6 +22,217 @@ html, body {
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   display: block;
   background-color: #000000;
+}
+
+/* Act 1: Softly glowing title anchored below the pulsing ASCII heart */
+.overlay-center {
+  position: fixed;
+  left: 50%;
+  top: 66%;
+  transform: translate(-50%, 0);
+  text-align: center;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  width: min(90vw, 540px);
+  transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.overlay-center.visible {
+  opacity: 1;
+}
+
+.overlay-center.leaving {
+  opacity: 0;
+  transform: translate(-50%, -14px) scale(1.04);
+}
+
+.intro-kicker {
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: clamp(0.68rem, 2.4vw, 0.82rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 0.45rem;
+}
+
+.intro-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(1.55rem, 6vw, 2.6rem);
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow:
+    0 0 18px rgba(255, 255, 255, 0.48),
+    0 0 38px rgba(255, 255, 255, 0.22);
+}
+
+/* Act 3: Top-positioned wish above portrait on mobile, left-top editorial on desktop */
+.overlay-wish {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + clamp(18px, 4.5dvh, 42px));
+  left: 50%;
+  transform: translate(-50%, 14px);
+  width: min(92vw, 560px);
+  text-align: center;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition:
+    opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.overlay-wish.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.wish-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: clamp(0.68rem, 2.5vw, 0.82rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.90);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.40);
+  margin-bottom: 0.35rem;
+}
+
+.wish-heart {
+  color: #ffffff;
+  display: inline-block;
+  animation: miniBeat 1.5s ease-in-out infinite;
+}
+
+.wish-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 6.8vw, 2.9rem);
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-shadow:
+    0 0 18px rgba(255, 255, 255, 0.45),
+    0 0 34px rgba(255, 255, 255, 0.22);
+}
+
+.wish-love {
+  max-height: 0;
+  margin-top: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(12px) scale(0.94);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: clamp(1.45rem, 6.2vw, 2.35rem);
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow:
+    0 0 16px rgba(255, 255, 255, 0.65),
+    0 0 36px rgba(255, 255, 255, 0.30);
+  transition:
+    opacity 1.0s ease,
+    transform 1.0s cubic-bezier(0.22, 1, 0.36, 1),
+    max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wish-love.visible {
+  max-height: 96px;
+  margin-top: clamp(18px, 3.8dvh, 38px);
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.wish-subtitle {
+  margin-top: 0.45rem;
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: clamp(0.68rem, 2.5vw, 0.84rem);
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* On wide desktop screens, frame the wish nicely in the dark left negative space */
+@media (min-aspect-ratio: 5/4) {
+  .overlay-wish {
+    left: clamp(32px, 5vw, 76px);
+    top: 50%;
+    transform: translate(0, calc(-50% + 14px));
+    width: min(36vw, 440px);
+    text-align: left;
+  }
+
+  .overlay-wish.visible {
+    transform: translate(0, -50%);
+  }
+}
+
+@keyframes miniBeat {
+  0%, 100% { transform: scale(1); }
+  18% { transform: scale(1.24); }
+  34% { transform: scale(1.04); }
+  48% { transform: scale(1.18); }
+  66% { transform: scale(1); }
+}
+
+/* Minimal translucent controls at bottom safe-area */
+.controls {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  left: 50%;
+  transform: translate(-50%, 10px);
+  display: flex;
+  gap: 8px;
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.controls.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.pill-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(12, 12, 12, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.pill-btn:hover,
+.pill-btn:focus-visible {
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #ffffff;
+  outline: none;
+}
+
+.pill-btn:active {
+  transform: scale(0.95);
+}
+
+.pill-btn[aria-pressed="true"] {
+  border-color: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
 }

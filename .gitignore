@@ -1,0 +1,7 @@
+assets/
+staging/
+*.backup.*
+*.prev_backup.*
+*.v2_backup.*
+*.pre_birthday.*
+portrait-data.original.js
